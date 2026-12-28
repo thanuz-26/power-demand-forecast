@@ -1,5 +1,7 @@
 # German electricity demand forecast
 
+[![tests](https://github.com/thanuz-26/power-demand-forecast/actions/workflows/tests.yml/badge.svg)](https://github.com/thanuz-26/power-demand-forecast/actions/workflows/tests.yml)
+
 Forecasts Germany's electricity demand for every hour, 24 hours ahead.
 On two years of unseen data (2025 and 2026), the model is wrong by **2.54%** on average.
 Copying the same hour from last week is wrong by 5.19%.
@@ -74,12 +76,25 @@ python src/power_forecast/train.py
 
 New data is added over time, so your numbers can differ slightly.
 
+## Tests
+
+```
+python -m pytest
+```
+
+The tests check the features on small made-up data. They also run on GitHub after every push.
+
 ## Project structure
 
 - `src/power_forecast/`: the pipeline (download, features, training)
 - `notebooks/`: data exploration, experiments and SHAP analysis
 - `images/`: pictures for this page
+- `tests/`: automatic tests for the features
 
 ## Data sources
 
 Demand: Bundesnetzagentur | SMARD.de, CC BY 4.0. Temperature: Deutscher Wetterdienst (DWD), CC BY 4.0, averaged and gaps filled.
+
+## License
+
+The code is available under the MIT License. The data belongs to the providers named above.
